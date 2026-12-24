@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bi' Bilgi — TikTok Yetkilendirme Kodu</title>
+  <style>
+    body { font-family: 'Segoe UI', Roboto, Arial, sans-serif; background: #f7f3e8; color: #111c33; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 20px; }
+    .card { max-width: 600px; width: 100%; background: #fff; border: 2px solid #111c33; border-radius: 20px; padding: 32px; text-align: center; box-shadow: 0 14px 36px rgba(17,28,51,0.08); }
+    h1 { color: #e63b19; margin-top: 0; }
+    pre { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 14px; text-align: left; }
+    button { background: #111c33; color: #f7f3e8; border: none; padding: 12px 24px; border-radius: 99px; font-weight: 800; font-size: 15px; cursor: pointer; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Bi' Bilgi — OAuth Dönüşü</h1>
+    <p id="msg">TikTok yetkilendirme kodu aşağıdadır. Kopyalayıp Antigravity'ye yapıştırabilirsin:</p>
+    <pre id="out">Kod bulunamadı.</pre>
+    <button onclick="copyCode()">Kodu Kopyala</button>
+  </main>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('code');
+    const err = params.get('error');
+    const out = document.getElementById('out');
+    if (err) {
+      document.getElementById('msg').textContent = 'Yetkilendirme hatası:';
+      out.textContent = err + (params.get('error_description') ? ' — ' + params.get('error_description') : '');
+    } else if (code) {
+      out.textContent = code;
+    }
+    function copyCode() {
+      navigator.clipboard.writeText(out.textContent).then(() => alert('Kopyalandı!'));
+    }
+  </script>
+</body>
+</html>
